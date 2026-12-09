@@ -19,6 +19,7 @@
     <section class="panel inputs" aria-labelledby="usage-title">
       <div class="section-head"><div><p class="step">01 / Workload</p><h2 id="usage-title">Describe your usage</h2></div><p class="section-note">Tokens per request are averages.</p></div>
       <form id="calculator" novalidate>
+        <div class="toolbar"><span>Quick scenarios</span><div class="preset-buttons"><button type="button" data-preset="prototype">Prototype</button><button type="button" data-preset="startup">Startup</button><button type="button" data-preset="scale">Scale</button></div></div>
         <div class="fields">
           <label><span>Requests per month</span><input id="requests" type="number" min="0" step="1" inputmode="numeric" value="10000" required><small>Example: 10,000</small></label>
           <label><span>Input tokens / request</span><input id="inputTokens" type="number" min="0" step="1" inputmode="numeric" value="1500" required><small>Prompt and context</small></label>
@@ -29,8 +30,11 @@
     </section>
 
     <section class="results" aria-labelledby="results-title">
-      <div class="section-head"><div><p class="step">02 / Estimate</p><h2 id="results-title">Monthly cost comparison</h2></div><p id="volume-summary" class="section-note"></p></div>
+      <div class="section-head"><div><p class="step">02 / Estimate</p><h2 id="results-title">Cost comparison</h2></div><div class="period-control" role="group" aria-label="Estimate period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Annual</button></div></div>
+      <p id="volume-summary" class="section-note"></p>
+      <p id="insight" class="insight"></p>
       <div id="cards" class="cards" aria-live="polite"></div>
+      <div class="chart-panel"><h3>Relative cost</h3><div id="chart" class="chart"></div></div>
       <p class="formula">Formula: (monthly input tokens × input price + monthly output tokens × output price) ÷ 1,000,000.</p>
     </section>
 
