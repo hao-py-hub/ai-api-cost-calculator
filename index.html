@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Estimate and compare monthly AI API text costs." />
+  <title>AI API Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">A practical planning tool</p>
+      <h1>What will your AI API usage cost?</h1>
+      <p class="intro">Estimate a monthly text workload, then compare official list prices across models. No account or API key needed.</p>
+    </header>
+
+    <section class="panel inputs" aria-labelledby="usage-title">
+      <div class="section-head"><div><p class="step">01 / Workload</p><h2 id="usage-title">Describe your usage</h2></div><p class="section-note">Tokens per request are averages.</p></div>
+      <form id="calculator" novalidate>
+        <div class="fields">
+          <label><span>Requests per month</span><input id="requests" type="number" min="0" step="1" inputmode="numeric" value="10000" required><small>Example: 10,000</small></label>
+          <label><span>Input tokens / request</span><input id="inputTokens" type="number" min="0" step="1" inputmode="numeric" value="1500" required><small>Prompt and context</small></label>
+          <label><span>Output tokens / request</span><input id="outputTokens" type="number" min="0" step="1" inputmode="numeric" value="500" required><small>Model response</small></label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-head"><div><p class="step">02 / Estimate</p><h2 id="results-title">Monthly cost comparison</h2></div><p id="volume-summary" class="section-note"></p></div>
+      <div id="cards" class="cards" aria-live="polite"></div>
+      <p class="formula">Formula: (monthly input tokens × input price + monthly output tokens × output price) ÷ 1,000,000.</p>
+    </section>
+
+    <section class="panel notes" aria-labelledby="notes-title">
+      <div class="section-head"><div><p class="step">03 / Context</p><h2 id="notes-title">Before you budget</h2></div></div>
+      <p>These are estimates for standard text tokens at public list prices. Actual bills can differ because of caching, batch pricing, tools, multimodal tokens, taxes, or provider changes.</p>
+      <p id="source-status" class="source-status"></p>
+      <ul id="sources" class="sources"></ul>
+    </section>
+    <footer>Built for transparent estimates · Prices in USD</footer>
+  </main>
+</body>
+</html>
