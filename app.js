@@ -1,5 +1,9 @@
-// Official prices are added only after source verification.
-const models = [];
+// USD per 1M standard text tokens. Checked against official pricing pages on 2026-12-09.
+const models = [
+  { provider: 'OpenAI', name: 'GPT-5.4 mini', inputPrice: 0.75, outputPrice: 4.5, checked: '2026-12-09', source: 'https://platform.openai.com/docs/pricing' },
+  { provider: 'OpenAI', name: 'GPT-5.4', inputPrice: 2.5, outputPrice: 15, checked: '2026-12-09', source: 'https://platform.openai.com/docs/pricing' },
+  { provider: 'Anthropic', name: 'Claude Sonnet 4.6', inputPrice: 3, outputPrice: 15, checked: '2026-12-09', source: 'https://platform.claude.com/docs/en/about-claude/pricing' }
+];
 
 const form = document.querySelector('#calculator');
 const cards = document.querySelector('#cards');
@@ -11,7 +15,9 @@ const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
 
 function readNumber(id) {
-  const value = Number(document.getElementById(id).value);
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return null;
+  const value = Number(raw);
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
@@ -19,18 +25,13 @@ function render() {
   const requests = readNumber('requests');
   const input = readNumber('inputTokens');
   const output = readNumber('outputTokens');
-  const valid = requests !== null && input !== null && output !== null;
+  const valid = requests !== null && input !== null && output !== null && Number.isSafeInteger(requests * input) && Number.isSafeInteger(requests * output);
   error.hidden = valid;
   error.textContent = valid ? '' : 'Enter non-negative whole numbers in all three fields.';
   if (!valid) { cards.replaceChildren(); summary.textContent = ''; return; }
   const inputTotal = requests * input;
   const outputTotal = requests * output;
   summary.textContent = `${integer.format(inputTotal)} input · ${integer.format(outputTotal)} output tokens`;
-  if (!models.length) {
-    cards.innerHTML = '<p class="section-note">Checking official prices before publishing estimates.</p>';
-    sourceStatus.textContent = 'Pricing verification in progress.';
-    return;
-  }
   const costs = models.map(model => ({...model, inputCost: inputTotal * model.inputPrice / 1e6, outputCost: outputTotal * model.outputPrice / 1e6}));
   const best = Math.min(...costs.map(model => model.inputCost + model.outputCost));
   cards.replaceChildren();

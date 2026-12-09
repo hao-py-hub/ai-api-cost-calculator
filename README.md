@@ -18,4 +18,10 @@ Vanilla HTML, CSS, and JavaScript. The calculator runs entirely in the browser; 
 
 ## Pricing sources
 
-Pricing data and retrieval dates will be added after checking official provider pages.
+Checked on 2026-12-09. Standard text input/output list prices in USD per 1 million tokens:
+
+| Model | Input | Output | Official source |
+| --- | ---: | ---: | --- |
+| GPT-5.4 mini | $0.75 | $4.50 | [OpenAI pricing](https://platform.openai.com/docs/pricing) |
+| GPT-5.4 | $2.50 | $15.00 | [OpenAI pricing](https://platform.openai.com/docs/pricing) |
+| Claude Sonnet 4.6 | $3.00 | $15.00 | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
