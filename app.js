@@ -14,6 +14,7 @@ const sourceStatus = document.querySelector('#source-status');
 const chart = document.querySelector('#chart');
 const insight = document.querySelector('#insight');
 const budgetSummary = document.querySelector('#budget-summary');
+const shareStatus = document.querySelector('#share-status');
 let period = 'month';
 const presets = { prototype: [1000, 800, 300], startup: [10000, 1500, 500], scale: [100000, 2000, 800] };
 const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -96,4 +97,23 @@ document.querySelectorAll('[data-period]').forEach(button => button.addEventList
   document.querySelectorAll('[data-period]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   render();
 }));
+const params = new URLSearchParams(location.search);
+for (const id of ['requests', 'inputTokens', 'outputTokens', 'budget']) {
+  if (params.has(id)) document.getElementById(id).value = params.get(id);
+}
+if (params.get('period') === 'year') {
+  period = 'year';
+  document.querySelectorAll('[data-period]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.period === 'year')));
+}
+document.querySelector('#share').addEventListener('click', async () => {
+  const state = new URLSearchParams();
+  for (const id of ['requests', 'inputTokens', 'outputTokens', 'budget']) {
+    const value = document.getElementById(id).value.trim();
+    if (value !== '') state.set(id, value);
+  }
+  state.set('period', period);
+  const url = `${location.origin}${location.pathname}?${state}`;
+  try { await navigator.clipboard.writeText(url); shareStatus.textContent = 'Link copied.'; }
+  catch { shareStatus.textContent = 'Copy unavailable in this browser.'; }
+});
 render();
