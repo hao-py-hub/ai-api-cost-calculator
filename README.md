@@ -2,6 +2,8 @@
 
 A small, mobile-friendly page for estimating monthly text API costs. Enter monthly requests and average input/output tokens, then compare model estimates side by side.
 
+Use the quick scenarios or enter your own token averages. Switch between monthly and annual estimates, set an optional monthly budget, and copy a link that restores the current scenario.
+
 Live site: https://hao-py-hub.github.io/ai-api-cost-calculator/
 
 ## Run locally
@@ -18,6 +20,7 @@ Vanilla HTML, CSS, and JavaScript. The calculator runs entirely in the browser; 
 - Prices are a snapshot and may change. Verify against the linked official pricing pages before making purchasing decisions.
 - Request volumes and token averages are user estimates, not measured usage.
 - The listed GPT-5.4 rate is for its standard context tier; long-context requests may have different rates.
+- Shared links include only the values entered in the calculator, not private account data or API usage measurements.
 
 ## Pricing sources
 

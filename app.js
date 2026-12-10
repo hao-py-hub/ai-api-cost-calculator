@@ -15,6 +15,7 @@ const chart = document.querySelector('#chart');
 const insight = document.querySelector('#insight');
 const budgetSummary = document.querySelector('#budget-summary');
 const shareStatus = document.querySelector('#share-status');
+const formula = document.querySelector('#formula');
 let period = 'month';
 const presets = { prototype: [1000, 800, 300], startup: [10000, 1500, 500], scale: [100000, 2000, 800] };
 const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -47,6 +48,7 @@ function render() {
   const outputTotal = requests * output;
   summary.textContent = `${integer.format(inputTotal)} input · ${integer.format(outputTotal)} output tokens`;
   const multiplier = period === 'year' ? 12 : 1;
+  formula.textContent = `Formula: (monthly input tokens × input price + monthly output tokens × output price) ÷ 1,000,000${period === 'year' ? ' × 12 for annual estimates' : ''}.`;
   const costs = models.map(model => ({...model, inputCost: inputTotal * model.inputPrice * multiplier / 1e6, outputCost: outputTotal * model.outputPrice * multiplier / 1e6}));
   const best = Math.min(...costs.map(model => model.inputCost + model.outputCost));
   const highest = Math.max(...costs.map(model => model.inputCost + model.outputCost));
@@ -86,7 +88,12 @@ function render() {
   }
 }
 
-form.addEventListener('input', render);
+form.addEventListener('input', event => {
+  if (['requests', 'inputTokens', 'outputTokens'].includes(event.target.id)) {
+    document.querySelectorAll('[data-preset]').forEach(item => item.setAttribute('aria-pressed', 'false'));
+  }
+  render();
+});
 document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
   ['requests', 'inputTokens', 'outputTokens'].forEach((id, index) => { document.getElementById(id).value = presets[button.dataset.preset][index]; });
   document.querySelectorAll('[data-preset]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
