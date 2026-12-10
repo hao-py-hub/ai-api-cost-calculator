@@ -25,6 +25,7 @@
           <label><span>Input tokens / request</span><input id="inputTokens" type="number" min="0" step="1" inputmode="numeric" value="1500" required><small>Prompt and context</small></label>
           <label><span>Output tokens / request</span><input id="outputTokens" type="number" min="0" step="1" inputmode="numeric" value="500" required><small>Model response</small></label>
         </div>
+        <div class="extras"><label class="budget-field"><span>Monthly budget (USD, optional)</span><input id="budget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100"><small>See which models fit your target.</small></label></div>
         <p id="form-error" class="error" role="alert" hidden></p>
       </form>
     </section>
@@ -33,6 +34,7 @@
       <div class="section-head"><div><p class="step">02 / Estimate</p><h2 id="results-title">Cost comparison</h2></div><div class="period-control" role="group" aria-label="Estimate period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Annual</button></div></div>
       <p id="volume-summary" class="section-note"></p>
       <p id="insight" class="insight"></p>
+      <p id="budget-summary" class="budget-summary"></p>
       <div id="cards" class="cards" aria-live="polite"></div>
       <div class="chart-panel"><h3>Relative cost</h3><div id="chart" class="chart"></div></div>
       <p class="formula">Formula: (monthly input tokens × input price + monthly output tokens × output price) ÷ 1,000,000.</p>

@@ -13,6 +13,7 @@ const summary = document.querySelector('#volume-summary');
 const sourceStatus = document.querySelector('#source-status');
 const chart = document.querySelector('#chart');
 const insight = document.querySelector('#insight');
+const budgetSummary = document.querySelector('#budget-summary');
 let period = 'month';
 const presets = { prototype: [1000, 800, 300], startup: [10000, 1500, 500], scale: [100000, 2000, 800] };
 const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -25,14 +26,22 @@ function readNumber(id) {
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
+function readBudget() {
+  const raw = document.querySelector('#budget').value.trim();
+  if (raw === '') return { value: null, valid: true };
+  const value = Number(raw);
+  return { value, valid: Number.isFinite(value) && value >= 0 && value <= 1e12 };
+}
+
 function render() {
   const requests = readNumber('requests');
   const input = readNumber('inputTokens');
   const output = readNumber('outputTokens');
-  const valid = requests !== null && input !== null && output !== null && Number.isSafeInteger(requests * input) && Number.isSafeInteger(requests * output);
+  const budget = readBudget();
+  const valid = requests !== null && input !== null && output !== null && budget.valid && Number.isSafeInteger(requests * input) && Number.isSafeInteger(requests * output);
   error.hidden = valid;
-  error.textContent = valid ? '' : 'Enter non-negative whole numbers in all three fields.';
-  if (!valid) { cards.replaceChildren(); chart.replaceChildren(); summary.textContent = ''; insight.textContent = ''; return; }
+  error.textContent = valid ? '' : 'Enter valid non-negative usage and budget values.';
+  if (!valid) { cards.replaceChildren(); chart.replaceChildren(); summary.textContent = ''; insight.textContent = ''; budgetSummary.textContent = ''; return; }
   const inputTotal = requests * input;
   const outputTotal = requests * output;
   summary.textContent = `${integer.format(inputTotal)} input · ${integer.format(outputTotal)} output tokens`;
@@ -40,6 +49,8 @@ function render() {
   const costs = models.map(model => ({...model, inputCost: inputTotal * model.inputPrice * multiplier / 1e6, outputCost: outputTotal * model.outputPrice * multiplier / 1e6}));
   const best = Math.min(...costs.map(model => model.inputCost + model.outputCost));
   const highest = Math.max(...costs.map(model => model.inputCost + model.outputCost));
+  const monthlyFits = budget.value === null ? [] : costs.filter(model => (model.inputCost + model.outputCost) / multiplier <= budget.value);
+  budgetSummary.textContent = budget.value === null ? '' : `${monthlyFits.length} of ${models.length} models fit your ${money.format(budget.value)} monthly budget.`;
   insight.textContent = `The lowest listed estimate is ${money.format(best)} per ${period === 'year' ? 'year' : 'month'}; the range across these models is ${money.format(highest - best)}.`;
   cards.replaceChildren();
   chart.replaceChildren();
