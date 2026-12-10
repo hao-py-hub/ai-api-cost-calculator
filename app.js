@@ -68,6 +68,13 @@ function render() {
     card.querySelector('.input-cost').textContent = money.format(model.inputCost);
     card.querySelector('.output-cost').textContent = money.format(model.outputCost);
     card.querySelector('.rates').textContent = `${money.format(model.inputPrice)} in / ${money.format(model.outputPrice)} out`;
+    if (budget.value !== null) {
+      const monthlyCost = (model.inputCost + model.outputCost) / multiplier;
+      const budgetTag = document.createElement('p');
+      budgetTag.className = `budget-tag ${monthlyCost <= budget.value ? 'fits' : 'over'}`;
+      budgetTag.textContent = monthlyCost <= budget.value ? 'Within monthly budget' : 'Over monthly budget';
+      card.append(budgetTag);
+    }
     if (model.inputCost + model.outputCost === best) {
       const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = 'LOWEST ESTIMATE'; card.prepend(badge);
     }
